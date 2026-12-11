@@ -11,8 +11,9 @@ local CHECK_EVERY = 60
 local GRACE = 30 * 60
 
 type Entry = {
-	-- The due time already handled (run or skipped).
+	-- The due time already handled (run or skipped), under `schedule`.
 	handled: number?,
+	schedule: string?,
 	last_run: number?,
 	chat: string?,
 	skipped: number?,
@@ -162,11 +163,14 @@ local function tick()
 		if s and not p.error then
 			local due = prompt.last_due(s, now, tz())
 			local e = entries()[p.file]
-			if due and not e then
-				-- A prompt seen for the first time only starts counting from now.
+			if due and (not e or e.schedule ~= s.text) then
+				-- A new prompt, or a new schedule, only starts counting from now.
 				save(p.file, function(x)
 					x.handled = due
+					x.schedule = s.text
+					x.skipped = nil
 				end)
+				changed = true
 			elseif due and (e.handled or 0) < due then
 				save(p.file, function(x)
 					x.handled = due

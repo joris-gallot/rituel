@@ -32,13 +32,13 @@
       "LICENSE": "c45af0e552007d11cbd614f64a7a5125b3fcd4851e651e5ad11de0c1b4eb3c23",
       "README.md": "95588461eb9583d87fa050a9d7e881af0d1c76ee73369ed7f1224501465e3a21",
       "icon.svg": "de90da76a54f840b854411b16078f735926491ab07e593396867efd38ac8e0e5",
-      "init.luau": "ed2e9f9a69aaf7b0af48556247875cdee96ee22de4558a8b62806d9417f1f412",
+      "init.luau": "65f5f40bf8bf2192948f79ad18bea59ced3e429fa6ef993cff8024aa792aaea8",
       "prompt.luau": "b71ede5b0d961273674fb78e817b8202d6a547ca6677548b4d8d1cce1d0aca9e",
-      "service.luau": "831e7595aaaeb88cd3c85e69a31e6731fe3092d06ecba2cff4df8756d67efdef",
+      "service.luau": "6c7708114197659bf43c837aba19b62e331c5dad0d05cc367b283dfa6f080241",
       "zeron.luau": "a5f50d8840907893142590b024a095b0f39d1d28aaa06589708f73f8ac01c98d"
     },
     "key": "anIS1NVNACfKO1vlHnUjMj96bH5TxNpPQQ7vf3Fnqz8",
-    "sig": "AcPYG8cWhrSpKCCM8v3XrzXsxNW43CY7Q37zg0JwTW8BviWiQd13vqy66-uGDQnPlr_hzsdM6YdNemwUSFw7AA"
+    "sig": "JmZX1-JE3uFbwLmGEaKCfiKW7fmGENpOkLfebB_SqaYkxvfFuTgkfzcga3ce-BPiEBGFqnzN1MKfzfm-NyObDw"
   },
   "version": "0.1.0"
 }

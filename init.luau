@@ -43,8 +43,9 @@ local function project_ids(): { [string]: string }
 end
 
 -- The service runs on UTC: schedules are read in this window's zone.
+-- (Local fields less UTC fields, both read by os.time the same way, whichever way that is.)
 local function zone_offset(): number
-	return os.time() - os.time(os.date("!*t") :: any)
+	return os.time(os.date("*t") :: any) - os.time(os.date("!*t") :: any)
 end
 
 local configured = ""
