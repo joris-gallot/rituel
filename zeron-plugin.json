@@ -1,0 +1,44 @@
+{
+  "commands": [
+    "ls",
+    "cat"
+  ],
+  "description": "Prompts you run by hand or on a schedule: a folder of Markdown files, each a prompt for one project.",
+  "entry": "init.luau",
+  "icon": "icon.svg",
+  "id": "rituel",
+  "name": "Rituel",
+  "permissions": [
+    "pages.add",
+    "sessions.read",
+    "files.read",
+    "navigate",
+    "notifications",
+    "messages.send",
+    "service",
+    "commands"
+  ],
+  "service": "service.luau",
+  "settings": [
+    {
+      "description": "A folder of Markdown files, one prompt each. See the plugin README for their format.",
+      "id": "folder",
+      "kind": "folder",
+      "label": "Prompts folder"
+    }
+  ],
+  "signature": {
+    "files": {
+      "LICENSE": "c45af0e552007d11cbd614f64a7a5125b3fcd4851e651e5ad11de0c1b4eb3c23",
+      "README.md": "95588461eb9583d87fa050a9d7e881af0d1c76ee73369ed7f1224501465e3a21",
+      "icon.svg": "de90da76a54f840b854411b16078f735926491ab07e593396867efd38ac8e0e5",
+      "init.luau": "ed2e9f9a69aaf7b0af48556247875cdee96ee22de4558a8b62806d9417f1f412",
+      "prompt.luau": "b71ede5b0d961273674fb78e817b8202d6a547ca6677548b4d8d1cce1d0aca9e",
+      "service.luau": "831e7595aaaeb88cd3c85e69a31e6731fe3092d06ecba2cff4df8756d67efdef",
+      "zeron.luau": "a5f50d8840907893142590b024a095b0f39d1d28aaa06589708f73f8ac01c98d"
+    },
+    "key": "anIS1NVNACfKO1vlHnUjMj96bH5TxNpPQQ7vf3Fnqz8",
+    "sig": "AcPYG8cWhrSpKCCM8v3XrzXsxNW43CY7Q37zg0JwTW8BviWiQd13vqy66-uGDQnPlr_hzsdM6YdNemwUSFw7AA"
+  },
+  "version": "0.1.0"
+}
