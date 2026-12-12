@@ -106,11 +106,25 @@ local function Row(p: any): Node
 	local badge: Node? = nil
 	if p.error then
 		badge = Badge.Badge { "Error", tone = "danger" }
+	elseif p.paused then
+		badge = Badge.Badge { "Paused", tone = "neutral" }
 	elseif p.skipped and (p.last_run or 0) < p.skipped then
 		badge = Badge.Badge { `Missed {when(p.skipped)}`, tone = "warning" }
 	end
 
 	local controls: { Node } = {}
+	if p.schedule then
+		table.insert(controls, Button {
+			if p.paused then "Resume" else "Pause",
+			tone = "ghost",
+			size = "sm",
+			on_click = function()
+				service:call("pause", { file = p.file, paused = not p.paused }):after(answered, function(err: any)
+					zeron.toast(`Rituel: {said(err)}`)
+				end)
+			end,
+		})
+	end
 	if p.chat then
 		table.insert(controls, Button {
 			"Open last",

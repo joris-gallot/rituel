@@ -24,7 +24,9 @@ Keep the folder in a repository and your prompts are versioned like the rest.
 
 ## Schedules
 
-The schedule runs in Rituel's service, so it needs Zeron running, not its window. A run that was due while Zeron wasn't running is not caught up: the page marks it missed and you get a notification, with Run there if you still want it. A prompt added after its time waits for the next one.
+The schedule runs in Rituel's service, so it needs Zeron running, not its window. A run that was due while Zeron wasn't running is not caught up: the page marks it missed and you get a notification, with Run there if you still want it. A prompt added after its time, or whose schedule changed, waits for the next one.
+
+Pause stops a prompt's schedule on this device without touching its file (Run still works); Resume picks up at its next time, without catching up on what fell due meanwhile.
 
 ## Install
 

@@ -18,6 +18,8 @@ type Entry = {
 	chat: string?,
 	skipped: number?,
 	error: string?,
+	-- Kept here, not in the file: the schedule stays as versioned, only this device pauses it.
+	paused: boolean?,
 }
 
 local config = zeron.store("config", { folder = "", projects = {} } :: any)
@@ -171,6 +173,13 @@ local function tick()
 					x.skipped = nil
 				end)
 				changed = true
+			elseif due and e.paused then
+				-- What falls due while paused is passed over, so resuming never catches up.
+				if (e.handled or 0) < due then
+					save(p.file, function(x)
+						x.handled = due
+					end)
+				end
 			elseif due and (e.handled or 0) < due then
 				save(p.file, function(x)
 					x.handled = due
@@ -203,7 +212,8 @@ local function listing(): any
 			name = p.name,
 			project = p.project,
 			schedule = if p.schedule then prompt.describe(p.schedule) else nil,
-			next_due = if p.schedule then prompt.next_due(p.schedule, now, tz()) else nil,
+			next_due = if p.schedule and not e.paused then prompt.next_due(p.schedule, now, tz()) else nil,
+			paused = e.paused == true,
 			last_run = e.last_run,
 			chat = e.chat,
 			skipped = e.skipped,
@@ -240,6 +250,18 @@ zeron.serve("list", function()
 	end
 	return listing()
 end, { safe = true })
+
+zeron.serve("pause", function(args: any)
+	if not find(args.file) then
+		error(`no prompt {args.file}`, 0)
+	end
+	save(args.file, function(e)
+		e.paused = if args.paused then true else nil
+		e.skipped = nil
+	end)
+	zeron.emit("changed", {})
+	return listing()
+end)
 
 zeron.serve("run", function(args: any)
 	local p = find(args.file)
