@@ -10,10 +10,19 @@ local EmptyState = require("@ds/empty_state")
 local Button = require("@ds/button")
 local Badge = require("@ds/badge")
 local banner = require("@ds/banner")
+local Markdown = require("@ds/markdown")
+local IconButton = require("@ds/icon_button").IconButton
 
 local service = zeron.service()
 local data = ui.state("rituel.data", { state = "loading" } :: any)
 local running = ui.state("rituel.running", {} :: { [string]: boolean })
+local open = ui.state("rituel.open", {} :: { [string]: boolean })
+
+local function toggle(file: string)
+	local now = table.clone(open:peek())
+	now[file] = if now[file] then nil else true
+	open:set(now)
+end
 
 local function said(err: any): string
 	return (string.gsub(tostring(err), "^[%a_]+:%s*", ""))
@@ -150,12 +159,52 @@ local function Row(p: any): Node
 		end,
 	})
 
-	return Settings.Row {
+	local has_body = p.body and p.body ~= ""
+	local function shown(): boolean
+		return open:get()[p.file] == true
+	end
+	-- Not the row's own on_click: Settings.Row swaps its controls for a chevron then.
+	if has_body then
+		table.insert(controls, IconButton {
+			icon = function(): any
+				return if shown() then "alt-arrow-up" else "alt-arrow-down"
+			end,
+			label = "Show prompt",
+			size = "sm",
+			tone = "quiet",
+			on_click = function()
+				toggle(p.file)
+			end,
+		})
+	end
+
+	local row = Settings.Row {
 		label = p.name,
 		badge = badge,
 		description = if p.error then `{p.file}: {p.error}` else table.concat(parts, " · "),
 		truncate = true,
 		control = ui.row { gap = "$space.2", items = "center", table.unpack(controls) },
+	}
+	if not has_body then
+		return row
+	end
+
+	local agent: { string } = {}
+	for _, v in { p.harness, p.model, p.effort } do
+		if type(v) == "string" and v ~= "" then
+			table.insert(agent, v)
+		end
+	end
+	local preview: { Node } = {}
+	if #agent > 0 then
+		table.insert(preview, ui.text { table.concat(agent, " · "), size = "$font.size.sm", color = "$text.tertiary" })
+	end
+	table.insert(preview, Markdown { text = p.body, small = true })
+
+	return ui.column {
+		w_full = true,
+		row,
+		ui.show(shown, ui.column { w_full = true, gap = "$space.2", px = "$space.4", pt = "$space.3", pb = "$space.4", table.unpack(preview) }),
 	}
 end
 

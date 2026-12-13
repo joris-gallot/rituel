@@ -28,6 +28,8 @@ The schedule runs in Rituel's service, so it needs Zeron running, not its window
 
 Pause stops a prompt's schedule on this device without touching its file (Run still works); Resume picks up at its next time, without catching up on what fell due meanwhile.
 
+The chevron at the end of a row shows the prompt, rendered as Markdown, with the harness, model and effort it sets.
+
 ## Install
 
 In Zeron, Settings → Plugins → Install…, from `joris-gallot/rituel`. Then choose your prompts folder in Settings → Plugins → Rituel.

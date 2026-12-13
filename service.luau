@@ -218,6 +218,10 @@ local function listing(): any
 			chat = e.chat,
 			skipped = e.skipped,
 			error = p.error or e.error,
+			body = p.body,
+			harness = p.harness,
+			model = p.model,
+			effort = p.effort,
 		})
 	end
 	return { folder = (config:get() or {}).folder or "", error = folder_error, prompts = out }

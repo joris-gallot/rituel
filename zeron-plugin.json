@@ -30,15 +30,15 @@
   "signature": {
     "files": {
       "LICENSE": "c45af0e552007d11cbd614f64a7a5125b3fcd4851e651e5ad11de0c1b4eb3c23",
-      "README.md": "c17f62ad3e8ef1ab032151230e37fa2ac5ec9d3092a62faec3dce804f2c80e69",
+      "README.md": "88ae30a1e73f47bd97d28689be799f93a76910058bbe315421d7cf3cb8b04359",
       "icon.svg": "de90da76a54f840b854411b16078f735926491ab07e593396867efd38ac8e0e5",
-      "init.luau": "31fc900c084dccb4af52157554233c056e659ccd87d6b6cee5d423a4e84f37bc",
+      "init.luau": "46bec44bf7091e04d1c703b19801b610ffa5120df5562807d9eb7004a1ddb008",
       "prompt.luau": "b71ede5b0d961273674fb78e817b8202d6a547ca6677548b4d8d1cce1d0aca9e",
-      "service.luau": "c610a5d287312fe5bef7bee621ed7521686393c3b95c7626a7607415067920a6",
+      "service.luau": "3402fc5324540fedd48d95b385b2c7571c9e65f873cf3e4e5e769f10914c0595",
       "zeron.luau": "a5f50d8840907893142590b024a095b0f39d1d28aaa06589708f73f8ac01c98d"
     },
     "key": "anIS1NVNACfKO1vlHnUjMj96bH5TxNpPQQ7vf3Fnqz8",
-    "sig": "wCXVDA0uBX2Ih-S0cx6lguQ4-U3JqfGCrBLdCSFn7lA349rzzf-7w_DQBbIk_OHJDSiNNpAKWaHBL9rMJNjaBA"
+    "sig": "wtBwwd7ESzO66mFZQh0DxIFS2jTPPk92M-zdXNI1_z7QWcMLo-82_9bOOGBTvC2WBiSjzUu3sQ1BaYV8jqKiCw"
   },
   "version": "0.1.0"
 }
